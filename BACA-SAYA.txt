@@ -1,0 +1,53 @@
+HÀNLÙ — ATLAS MANDARIN
+Pembaruan foto landmark universitas
+==================================
+
+Isi folder ini:
+1. index.html            → aplikasi Hànlù (sudah dihubungkan ke file di bawah).
+2. hanlu-landmarks.js   → data 100 foto landmark + keterangan + kredit.
+
+Cara kerja
+----------
+HTML memuat hanlu-landmarks.js saat dibuka. Setiap entri di file JS dipakai
+untuk:
+- foto sampul kartu universitas,
+- slide pertama di halaman detail kampus,
+- label nama landmark pada kartu (teks pendek),
+- keterangan lengkap dan kredit foto di halaman detail.
+
+Kalau file hanlu-landmarks.js dihapus/rusak, aplikasi tetap jalan dengan
+foto bawaan yang sudah ada di HTML.
+
+Cara mengganti foto
+-------------------
+Buka hanlu-landmarks.js, cari entri dengan kode universitas, misalnya
+"uni-1" (Universitas Tsinghua). Ganti:
+
+  "src": "data:image/webp;base64,..."
+
+dengan data URI baru, atau dengan path gambar relatif, misalnya:
+
+  "src": "landmark/uni-1.webp"
+
+Lalu simpan dan buka ulang index.html. Tidak perlu mengubah HTML.
+
+Cara mengganti nama landmark
+---------------------------
+Ubah "caption" (nama lengkap di halaman detail) dan "short" (label pendek
+di kartu). Contoh:
+
+  "caption": "Gerbang Kedua (二校门), Universitas Tsinghua",
+  "short": "Gerbang Kedua"
+
+Catatan
+-------
+- Kalau halaman dibuka langsung dengan klik dua kali file dan tampilannya
+  kosong, jalankan lewat server lokal (misalnya "python3 -m http.server"),
+  lalu buka http://localhost:8000/index.html.
+- Setelah menyimpan perubahan, lakukan refresh halaman. Kalau perubahan
+  belum muncul, tekan Ctrl+Shift+R (Windows/Linux) atau Cmd+Shift+R (Mac)
+  untuk melewati cache.
+- Semua foto berasal dari Wikimedia Commons. Nama berkas, pembuat, dan
+  lisensi tercantum pada setiap entri dan ditampilkan di halaman detail.
+
+Versi data: 2026-12-11 — 100 universitas.
